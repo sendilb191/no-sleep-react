@@ -1,5 +1,3 @@
-/* WakeLock Component Styles - Desktop Optimized */
-
 .wakelock-card {
   .card-title-wrapper {
     display: flex;
@@ -22,9 +20,9 @@
   }
 
   .error-message {
-    background: #fee2e2;
-    border: 1px solid var(--dark-grey);
-    color: var(--black);
+    background: #ffebe9;
+    border: 1px solid #ffcecb;
+    color: var(--danger);
     padding: var(--spacing-md);
     border-radius: var(--radius-sm);
     font-size: var(--font-size-sm);
@@ -32,43 +30,50 @@
   }
 
   .help-text {
-    color: var(--black);
+    color: var(--gray-500);
     font-size: var(--font-size-sm);
   }
 
   .timer-label {
-    font-size: var(--font-size-base);
-    color: var(--black);
+    margin: 0;
+    color: var(--gray-500);
+    font-size: var(--font-size-sm);
     font-weight: 500;
   }
 
   .timer-buttons {
     display: flex;
+    width: 100%;
     gap: var(--spacing-sm);
     flex-wrap: wrap;
     justify-content: center;
 
     .timer-btn {
-      padding: var(--spacing-sm) var(--spacing-md);
-      border: 2px solid var(--dark-grey);
+      min-height: 42px;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid var(--gray-200);
       border-radius: var(--radius-sm);
-      background: var(--white);
-      color: var(--black);
+      background: var(--gray-50);
+      color: var(--gray-700);
       font-size: var(--font-size-sm);
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
 
       &:hover {
-        background: var(--gray-100);
-        border-color: var(--dark-grey);
+        border-color: #80b4f1;
+        background: #ddf4ff;
         transform: translateY(-1px);
       }
 
       &.active {
         background: var(--primary);
-        border-color: var(--dark-grey);
-        color: var(--white);
+        border-color: var(--primary);
+        color: #fff;
       }
     }
   }
@@ -77,11 +82,13 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-xs);
-    font-size: var(--font-size-base);
+    margin: 0;
+    font-size: var(--font-size-sm);
     color: var(--black);
     padding: var(--spacing-sm) var(--spacing-md);
     background: var(--gray-50);
     border-radius: var(--radius-sm);
+    flex-wrap: wrap;
 
     strong {
       color: var(--primary);

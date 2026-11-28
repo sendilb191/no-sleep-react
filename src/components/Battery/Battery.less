@@ -1,10 +1,12 @@
-/* Battery Component Styles - Desktop Optimized */
-
 .battery-card {
+  .card-content {
+    justify-content: space-between;
+  }
+
   .battery-visual {
     display: flex;
     align-items: center;
-    gap: var(--spacing-md);
+    gap: var(--spacing-lg);
     margin: 0;
 
     .battery-icon {
@@ -12,11 +14,11 @@
       align-items: center;
 
       .battery-body {
-        width: 120px;
-        height: 60px;
+        width: clamp(100px, 12vw, 132px);
+        height: 56px;
         background: var(--gray-100);
-        border: 3px solid var(--dark-grey);
-        border-radius: 8px;
+        border: 3px solid #8c959f;
+        border-radius: var(--radius-sm);
         overflow: hidden;
         position: relative;
 
@@ -81,23 +83,68 @@
       }
 
       .battery-tip {
-        width: 8px;
-        height: 26px;
-        background: var(--black);
-        border-radius: 0 4px 4px 0;
+        width: 7px;
+        height: 24px;
+        background: #8c959f;
+        border-radius: 0 3px 3px 0;
         margin-left: -1px;
       }
     }
 
     .battery-level {
-      font-size: var(--font-size-3xl);
+      font-size: clamp(2rem, 4vw, 2.5rem);
       font-weight: 700;
       color: var(--black);
     }
   }
 
   .help-text {
-    color: var(--black);
+    margin: 0;
+    color: var(--gray-500);
     font-size: var(--font-size-sm);
+  }
+
+  .battery-alert {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--gray-200);
+    color: var(--gray-500);
+    font-size: var(--font-size-sm);
+  }
+
+  .sound-toggle {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    padding: 0 var(--spacing-md);
+    border: 1px solid rgb(9 105 218 / 30%);
+    border-radius: var(--radius-full);
+    background: rgb(9 105 218 / 7%);
+    color: var(--primary);
+    font-size: var(--font-size-sm);
+    font-weight: 650;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      border-color: var(--primary);
+      background: rgb(9 105 218 / 13%);
+      transform: translateY(-1px);
+    }
+
+    &.muted {
+      border-color: var(--gray-200);
+      background: var(--gray-100);
+      color: var(--gray-500);
+    }
   }
 }

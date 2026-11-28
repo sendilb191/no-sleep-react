@@ -192,7 +192,7 @@ export const useWakeLock = () => {
         clearInterval(countdownRef.current);
       }
     };
-  }, [requestWakeLock, wakeLock]);
+  }, [pauseSession, requestWakeLock, resumeSession, wakeLock]);
 
   // Format time remaining for display
   const formatTimeRemaining = useCallback(() => {
@@ -207,7 +207,6 @@ export const useWakeLock = () => {
     isSupported,
     error,
     selectedTimer,
-    timeRemaining,
     formatTimeRemaining,
     startTimer,
     history,

@@ -1,7 +1,20 @@
 import './Battery.less';
-import { FaBatteryFull, FaBolt, FaTimesCircle } from 'react-icons/fa';
+import {
+  FaBatteryFull,
+  FaBolt,
+  FaTimesCircle,
+  FaVolumeMute,
+  FaVolumeUp,
+} from 'react-icons/fa';
 
-function Battery({ level, charging, isSupported, getBatteryColor }) {
+function Battery({
+  level,
+  charging,
+  isSupported,
+  getBatteryColor,
+  soundMuted,
+  onToggleSound,
+}) {
   return (
     <article className='card battery-card'>
       <h2 className='card-title'>
@@ -11,7 +24,14 @@ function Battery({ level, charging, isSupported, getBatteryColor }) {
         {isSupported ? (
           <figure className='battery-visual'>
             <div className='battery-icon'>
-              <div className={`battery-body ${charging ? 'charging' : ''}`}>
+              <div
+                className={`battery-body ${charging ? 'charging' : ''}`}
+                role='meter'
+                aria-label='Battery level'
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={level}
+              >
                 <div
                   className='battery-fill'
                   style={{
@@ -35,6 +55,23 @@ function Battery({ level, charging, isSupported, getBatteryColor }) {
             </p>
           </>
         )}
+        <div className='battery-alert'>
+          <span>Full battery alert</span>
+          <button
+            type='button'
+            className={`sound-toggle ${soundMuted ? 'muted' : ''}`}
+            aria-pressed={!soundMuted}
+            aria-label={
+              soundMuted
+                ? 'Unmute full battery sound'
+                : 'Mute full battery sound'
+            }
+            onClick={onToggleSound}
+          >
+            {soundMuted ? <FaVolumeMute /> : <FaVolumeUp />}
+            {soundMuted ? 'Muted' : 'Sound on'}
+          </button>
+        </div>
       </div>
     </article>
   );

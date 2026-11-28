@@ -4,21 +4,20 @@
   justify-content: center;
   padding: 4px;
 
-  /* Size variants - Desktop Optimized */
   .status-dot {
     border-radius: 50%;
     transition: all 0.3s ease;
     flex-shrink: 0;
 
     &.active {
-      background: #10b981;
-      box-shadow: 0 0 0 2px rgb(16 185 129 / 30%);
+      background: var(--success);
+      box-shadow: 0 0 0 2px rgb(26 127 55 / 18%);
       animation: pulse-active 2s ease-in-out infinite;
     }
 
     &.inactive {
-      background: #ef4444;
-      box-shadow: 0 0 0 2px rgb(239 68 68 / 20%);
+      background: var(--danger);
+      box-shadow: 0 0 0 2px rgb(207 34 46 / 16%);
     }
   }
 
@@ -41,12 +40,12 @@
     0%,
     100% {
       transform: scale(1);
-      box-shadow: 0 0 0 2px rgb(16 185 129 / 30%);
+      box-shadow: 0 0 0 2px rgb(26 127 55 / 18%);
     }
 
     50% {
       transform: scale(1.1);
-      box-shadow: 0 0 0 4px rgb(16 185 129 / 40%);
+      box-shadow: 0 0 0 4px rgb(26 127 55 / 24%);
     }
   }
 }

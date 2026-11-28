@@ -10,6 +10,7 @@ export const TIMER_PRESETS = [
 export const STORAGE_KEYS = {
   HISTORY: 'wakeLockHistory',
   IN_PROGRESS: 'wakeLockInProgress',
+  BATTERY_ALERT_MUTED: 'batteryAlertMuted',
 };
 
 // History settings

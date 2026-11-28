@@ -155,28 +155,6 @@ export const useHistory = () => {
     }
   }, []);
 
-  // Update in-progress session (for auto-save)
-  const updateSession = useCallback(() => {
-    if (sessionStartRef.current) {
-      // Calculate current accumulated time including active period
-      let currentAccumulated = accumulatedTimeRef.current;
-      if (activeStartRef.current) {
-        currentAccumulated += Date.now() - activeStartRef.current;
-      }
-      saveInProgressSession(sessionStartRef.current, currentAccumulated);
-    }
-  }, []);
-
-  // Check if session is active
-  const isSessionActive = useCallback(() => {
-    return sessionStartRef.current !== null;
-  }, []);
-
-  // Get current session start time
-  const getSessionStart = useCallback(() => {
-    return sessionStartRef.current;
-  }, []);
-
   // Get current session duration in seconds (only counts active/visible time)
   const getCurrentSessionTime = useCallback(() => {
     if (!sessionStartRef.current) return 0;
@@ -266,9 +244,6 @@ export const useHistory = () => {
     endSession,
     pauseSession,
     resumeSession,
-    updateSession,
-    isSessionActive,
-    getSessionStart,
     getCurrentSessionTime,
     formatDuration,
     startAutoSave,

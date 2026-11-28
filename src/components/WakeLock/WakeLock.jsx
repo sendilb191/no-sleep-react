@@ -38,7 +38,9 @@ function WakeLock({
               {TIMER_PRESETS.map(preset => (
                 <button
                   key={preset.label}
+                  type='button'
                   className={`timer-btn ${selectedTimer === preset.value ? 'active' : ''}`}
+                  aria-pressed={selectedTimer === preset.value}
                   onClick={() => startTimer(preset.value)}
                 >
                   {preset.label}

@@ -1,6 +1,6 @@
 # � No Sleep React
 
-A minimal React application that prevents your device screen from going to sleep using the Screen Wake Lock API. Features battery monitoring and a clean, desktop-optimized UI.
+A minimal React application that prevents your device screen from going to sleep using the Screen Wake Lock API. It includes battery monitoring and a responsive interface for desktop and mobile.
 
 ## ✨ Features
 
@@ -16,18 +16,17 @@ A minimal React application that prevents your device screen from going to sleep
 - **Real-time Battery Level**: Live percentage display with visual battery icon
 - **Charging Status**: Shows whether device is charging or on battery
 - **Color-coded Indicator**: Battery fill color reflects charge level
+- **Full Battery Alert**: Optional sound alert when charging reaches 100%, with a saved mute setting
 
 ### 📜 **Session History**
 
 - **Track Sessions**: Records all wake lock sessions with start time and duration
 - **Total Time**: Displays cumulative time across all sessions
 - **Persistent Storage**: History saved to localStorage
-- **Clear Option**: One-click button to clear all history
 
-### 🎨 **Clean UI**
+### 🎨 **Responsive UI**
 
-- **Desktop Optimized**: Centered layout designed for desktop screens
-- **Minimal Colors**: Only white and black for text, dark grey for borders
+- **Responsive Layout**: Cards adapt to desktop, tablet, and mobile screens
 - **Three-Card Layout**: Wake Lock, Battery status, and Session History
 
 ## 🚀 How It Works
