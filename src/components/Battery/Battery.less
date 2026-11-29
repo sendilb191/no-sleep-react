@@ -17,7 +17,7 @@
         width: clamp(100px, 12vw, 132px);
         height: 56px;
         background: var(--gray-100);
-        border: 3px solid #8c959f;
+        border: 3px solid var(--gray-500);
         border-radius: var(--radius-sm);
         overflow: hidden;
         position: relative;
@@ -85,7 +85,7 @@
       .battery-tip {
         width: 7px;
         height: 24px;
-        background: #8c959f;
+        background: var(--gray-500);
         border-radius: 0 3px 3px 0;
         margin-left: -1px;
       }
@@ -123,9 +123,9 @@
     justify-content: center;
     gap: var(--spacing-xs);
     padding: 0 var(--spacing-md);
-    border: 1px solid rgb(9 105 218 / 30%);
+    border: 1px solid var(--primary-border);
     border-radius: var(--radius-full);
-    background: rgb(9 105 218 / 7%);
+    background: var(--primary-soft);
     color: var(--primary);
     font-size: var(--font-size-sm);
     font-weight: 650;
@@ -137,7 +137,7 @@
 
     &:hover {
       border-color: var(--primary);
-      background: rgb(9 105 218 / 13%);
+      background: var(--primary-hover);
       transform: translateY(-1px);
     }
 

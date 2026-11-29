@@ -4,13 +4,18 @@
   margin: 0 auto;
 
   .header {
+    position: relative;
+    display: flex;
+    min-height: 7rem;
+    align-items: center;
+    justify-content: center;
     margin-bottom: 2rem;
-    text-align: center;
 
     h1 {
       display: flex;
       align-items: center;
       gap: var(--spacing-md);
+      margin: 0;
       color: var(--black);
       font-size: var(--font-size-2xl);
       font-weight: 750;
@@ -18,7 +23,42 @@
 
       svg {
         color: var(--primary);
-        filter: drop-shadow(0 0 12px rgb(9 105 218 / 18%));
+        filter: drop-shadow(0 0 12px var(--primary-soft));
+      }
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 1.25rem;
+      right: 0;
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      padding: 0 var(--spacing-md);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-full);
+      background: var(--white);
+      color: var(--gray-700);
+      font-size: var(--font-size-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+
+      &:hover {
+        border-color: var(--primary-border);
+        background: var(--primary-soft);
+        color: var(--primary);
+        transform: translateY(-1px);
+      }
+
+      svg {
+        color: var(--primary);
       }
     }
 
@@ -54,7 +94,7 @@
         box-shadow 0.2s ease;
 
       &:hover {
-        border-color: #afb8c1;
+        border-color: var(--border-strong);
         box-shadow: 0 16px 36px rgb(31 35 40 / 12%);
         transform: translateY(-2px);
       }
@@ -102,6 +142,22 @@
 
     .header {
       margin-bottom: 1.75rem;
+      min-height: 5rem;
+
+      h1 {
+        padding-top: 2.5rem;
+        text-align: center;
+      }
+
+      .theme-toggle {
+        top: 0;
+        right: 50%;
+        transform: translateX(50%);
+
+        &:hover {
+          transform: translate(50%, -1px);
+        }
+      }
     }
 
     .cards-container {

@@ -13,23 +13,30 @@
     BlinkMacSystemFont,
     'Segoe UI',
     sans-serif;
-  color: #1f2328;
   font-synthesis: none;
   text-rendering: optimizelegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
 
-  --primary: #0969da;
-  --primary-dark: #0550ae;
+  --primary: #6842e8;
+  --primary-dark: #5231c5;
+  --primary-hover: #f0ebff;
+  --primary-soft: rgb(104 66 232 / 8%);
+  --primary-border: rgb(104 66 232 / 30%);
   --success: #1a7f37;
   --danger: #cf222e;
-  --white: #f7f8fa;
-  --gray-50: #f1f3f5;
-  --gray-100: #eaeef2;
-  --gray-200: #d0d7de;
-  --gray-500: #656d76;
-  --gray-700: #424a53;
-  --black: #1f2328;
+  --danger-soft: #ffebe9;
+  --danger-border: #ffcecb;
+  --white: #fff;
+  --gray-50: #f7f5ff;
+  --gray-100: #efedf5;
+  --gray-200: #ded9e9;
+  --gray-500: #706a7d;
+  --gray-700: #40394d;
+  --black: #211b2b;
+  --page-background: #f5f3fa;
+  --border-strong: #b7aecb;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
   --font-size-lg: 1.125rem;
@@ -44,7 +51,31 @@
   --radius-md: 1rem;
   --radius-lg: 1.25rem;
   --radius-full: 9999px;
-  --shadow-card: 0 8px 24px rgb(31 35 40 / 8%);
+  --shadow-card: 0 8px 24px rgb(38 25 65 / 8%);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --primary: #b49aff;
+  --primary-dark: #c3adff;
+  --primary-hover: #33264f;
+  --primary-soft: rgb(180 154 255 / 12%);
+  --primary-border: rgb(180 154 255 / 35%);
+  --success: #3fb950;
+  --danger: #ff7b72;
+  --danger-soft: #3d2025;
+  --danger-border: #71343b;
+  --white: #211d2b;
+  --gray-50: #292434;
+  --gray-100: #302a3d;
+  --gray-200: #454052;
+  --gray-500: #aaa2b8;
+  --gray-700: #d4cedf;
+  --black: #f2eef8;
+  --page-background: #17141e;
+  --border-strong: #625a70;
+  --shadow-card: 0 8px 24px rgb(0 0 0 / 24%);
 }
 
 html {
@@ -56,10 +87,11 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  color: var(--black);
   background:
-    radial-gradient(ellipse at 12% 0%, rgb(9 105 218 / 6%), transparent 34rem),
-    radial-gradient(ellipse at 90% 80%, rgb(9 105 218 / 3%), transparent 30rem),
-    #f0f2f5;
+    radial-gradient(ellipse at 12% 0%, var(--primary-soft), transparent 34rem),
+    radial-gradient(ellipse at 90% 80%, var(--primary-soft), transparent 30rem),
+    var(--page-background);
   font-size: var(--font-size-base);
   line-height: 1.5;
 }
@@ -69,7 +101,7 @@ button {
 }
 
 button:focus-visible {
-  outline: 3px solid rgb(9 105 218 / 32%);
+  outline: 3px solid var(--primary-border);
   outline-offset: 3px;
 }
 
